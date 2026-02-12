@@ -1,0 +1,83 @@
+[
+  {
+    "messages": [
+      {"role": "user", "content": "What is 15 + 27?"},
+      {
+        "role": "assistant",
+        "content": "I'll calculate that for you.",
+        "tool_calls": [
+          {"name": "add", "args": {"a": 15, "b": 27}}
+        ]
+      },
+      {"role": "tool", "content": "42"},
+      {
+        "role": "assistant",
+        "content": "15 + 27 = 42"
+      }
+    ],
+    "reference": "The answer is 42",
+    "reference_tool_calls": [
+      {"name": "add", "args": {"a": 15, "b": 27}}
+    ]
+  },
+  {
+    "messages": [
+      {"role": "user", "content": "What is (10 * 3) - 5?"},
+      {
+        "role": "assistant",
+        "content": "Let me break this down step by step.",
+        "tool_calls": [
+          {"name": "multiply", "args": {"a": 10, "b": 3}}
+        ]
+      },
+      {"role": "tool", "content": "30"},
+      {
+        "role": "assistant",
+        "content": "Now I'll subtract 5.",
+        "tool_calls": [
+          {"name": "subtract", "args": {"a": 30, "b": 5}}
+        ]
+      },
+      {"role": "tool", "content": "25"},
+      {
+        "role": "assistant",
+        "content": "(10 * 3) - 5 = 25"
+      }
+    ],
+    "reference": "The answer is 25",
+    "reference_tool_calls": [
+      {"name": "multiply", "args": {"a": 10, "b": 3}},
+      {"name": "subtract", "args": {"a": 30, "b": 5}}
+    ]
+  },
+  {
+    "messages": [
+      {"role": "user", "content": "Divide 100 by 4, then add 10."},
+      {
+        "role": "assistant",
+        "content": "I'll divide first.",
+        "tool_calls": [
+          {"name": "divide", "args": {"a": 100, "b": 4}}
+        ]
+      },
+      {"role": "tool", "content": "25"},
+      {
+        "role": "assistant",
+        "content": "Now adding 10.",
+        "tool_calls": [
+          {"name": "add", "args": {"a": 25, "b": 10}}
+        ]
+      },
+      {"role": "tool", "content": "35"},
+      {
+        "role": "assistant",
+        "content": "100 / 4 + 10 = 35"
+      }
+    ],
+    "reference": "The answer is 35",
+    "reference_tool_calls": [
+      {"name": "divide", "args": {"a": 100, "b": 4}},
+      {"name": "add", "args": {"a": 25, "b": 10}}
+    ]
+  }
+]

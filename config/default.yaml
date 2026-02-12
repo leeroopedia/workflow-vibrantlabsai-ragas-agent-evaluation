@@ -1,0 +1,39 @@
+# Agent Evaluation Configuration
+# ================================
+# Default configuration for running agent evaluation with Ragas.
+
+# Metrics to evaluate
+metrics:
+  - tool_call_accuracy
+  - tool_call_f1
+  - agent_goal_accuracy_with_reference
+
+# Metric-specific settings
+metric_settings:
+  tool_call_accuracy:
+    strict_order: true        # Whether tool call order must match exactly
+  topic_adherence:
+    mode: "f1"                # Options: precision, recall, f1
+
+# Execution settings
+run_config:
+  timeout: 180                # Timeout in seconds per metric evaluation
+  max_retries: 10             # Maximum retry attempts on failure
+  max_workers: 16             # Concurrent evaluation workers
+  seed: 42                    # Random seed for reproducibility
+
+# Evaluation settings
+evaluation:
+  raise_exceptions: false     # Whether to raise on metric failure (vs NaN)
+  show_progress: true         # Show progress bar during evaluation
+  batch_size: null            # Optional batch size (null = no batching)
+
+# LLM settings (for metrics that require an LLM judge)
+llm:
+  provider: "openai"          # LLM provider: openai, anthropic, etc.
+  model: "gpt-4o-mini"        # Model name
+
+# Input data
+data:
+  samples_file: null          # Path to JSON file with agent trace data
+  framework: "raw"            # Trace format: raw, langgraph, swarm, bedrock
